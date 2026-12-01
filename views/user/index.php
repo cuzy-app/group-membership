@@ -44,7 +44,7 @@ use yii\helpers\Html;
                             </div>
                             <?php if ($group->canSelfRemoveMembership()): ?>
                                 <div class="card-footer">
-                                    <?= Button::danger(Yii::t('GroupMembershipModule.base', 'Cancel membership'))->link(['cancel-membership', 'groupId' => $group->id])->confirm() ?>
+                                    <?= Button::danger(Yii::t('GroupMembershipModule.base', 'Cancel membership'))->link(['cancel-membership', 'groupId' => $group->id])->confirm()->options(['data-method' => 'POST']) ?>
                                 </div>
                             <?php endif; ?>
                         </div>
@@ -75,7 +75,7 @@ use yii\helpers\Html;
                                     <span class="hint-block"><?= Html::encode($group->description) ?></span>
                                 </div>
                                 <div class="card-footer">
-                                    <?= Button::success(Yii::t('GroupMembershipModule.base', 'Become member'))->link(['add-membership', 'groupId' => $group->id])->confirm() ?>
+                                    <?= Button::success(Yii::t('GroupMembershipModule.base', 'Become member'))->link(['add-membership', 'groupId' => $group->id])->confirm()->options(['data-method' => 'POST']) ?>
                                 </div>
                             </div>
                         </div>

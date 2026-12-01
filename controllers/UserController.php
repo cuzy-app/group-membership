@@ -46,6 +46,8 @@ class UserController extends BaseAccountController
      */
     public function actionAddMembership($groupId)
     {
+        $this->forcePostRequest();
+
         $group = Group::findOne($groupId);
         if ($group !== null && $group->canSelfBecomeMember()) {
             $group->addUser(Yii::$app->user->identity);
@@ -63,6 +65,8 @@ class UserController extends BaseAccountController
      */
     public function actionCancelMembership($groupId)
     {
+        $this->forcePostRequest();
+
         $group = Group::findOne($groupId);
         if ($group !== null && $group->canSelfRemoveMembership()) {
             $group->removeUser(Yii::$app->user->identity);
