@@ -15,6 +15,11 @@ return [
     'id' => 'group-membership',
     'class' => 'humhub\modules\groupMembership\Module',
     'namespace' => 'humhub\modules\groupMembership',
+    'urlManagerRules' => [
+        ['pattern' => 'api/v2/group-membership/group', 'route' => 'group-membership/api/group/index', 'verb' => ['GET', 'HEAD']],
+        ['pattern' => 'api/v2/group-membership/group/<id:\d+>/membership', 'route' => 'group-membership/api/group/join', 'verb' => 'PUT'],
+        ['pattern' => 'api/v2/group-membership/group/<id:\d+>/membership', 'route' => 'group-membership/api/group/leave', 'verb' => 'DELETE'],
+    ],
     'events' => [
         [
             'class' => AccountMenu::class,

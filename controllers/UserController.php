@@ -9,68 +9,17 @@
 
 namespace humhub\modules\groupMembership\controllers;
 
-use humhub\modules\groupMembership\models\Group;
-use humhub\modules\groupMembership\models\User;
 use humhub\modules\user\components\BaseAccountController;
-use Throwable;
-use Yii;
-use yii\base\InvalidConfigException;
-use yii\db\StaleObjectException;
-use yii\web\HttpException;
-use yii\web\Response;
 
 class UserController extends BaseAccountController
 {
     /**
-     * Renders the groups view for the module
+     * The "My Groups" page: the groups of the user and the groups the user may join, as cards of a Vue island
+     * (`widgets\MyGroups`), which joins and leaves them through `api/v2/group-membership/group/<id>/membership`.
      * @return string
-     * @throws HttpException
      */
     public function actionIndex()
     {
-        $user = User::findOne(Yii::$app->user->id);
-        if ($user === null) {
-            throw new HttpException(404, 'User not found');
-        }
-        return $this->render('index', [
-            'groups' => $user->groups,
-            'groupsCanJoin' => $user->getGroupsCanJoin(),
-        ]);
-    }
-
-
-    /**
-     * @param $groupId
-     * @return \yii\console\Response|Response
-     * @throws InvalidConfigException
-     */
-    public function actionAddMembership($groupId)
-    {
-        $this->forcePostRequest();
-
-        $group = Group::findOne($groupId);
-        if ($group !== null && $group->canSelfBecomeMember()) {
-            $group->addUser(Yii::$app->user->identity);
-        }
-        return $this->redirect(['index']);
-    }
-
-
-    /**
-     * @param $groupId
-     * @return \yii\console\Response|Response
-     * @throws Throwable
-     * @throws InvalidConfigException
-     * @throws StaleObjectException
-     */
-    public function actionCancelMembership($groupId)
-    {
-        $this->forcePostRequest();
-
-        $group = Group::findOne($groupId);
-        if ($group !== null && $group->canSelfRemoveMembership()) {
-            $group->removeUser(Yii::$app->user->identity);
-        }
-        return $this->redirect(['index']);
+        return $this->render('index');
     }
 }

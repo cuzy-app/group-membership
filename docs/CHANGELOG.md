@@ -1,6 +1,14 @@
 Changelog
 =========
 
+2.0.0 (Unreleased)
+------------------
+- Chg: Requires HumHub 1.20
+- Enh: "My groups" has the page header of the HumHub 1.20 account section; the groups are HumHub 1.20 entity cards (requires humhub/humhub#8833) with their member count, in two lists ("Groups of which I am a member", "Others groups I can join") loaded from the new endpoint `api/v2/group-membership/group`
+- Chg: Joining ("Join") and leaving (the "Member" button) a group confirm in a dialog and are done in place through `PUT` / `DELETE api/v2/group-membership/group/<id>/membership` (no page reload), with a confirmation message; the former `user/add-membership` and `user/cancel-membership` actions are removed
+- Enh: The module configuration page is a content card
+- Fix: The placeholder cards of "My groups" while the groups load have no cover, like the group cards; the page registers its cards with the HumHub 1.20 `VueExtensions::register()`
+
 1.4.1 (December 1, 2026)
 ------------------------
 - Fix: Joining or leaving a group could be triggered by a link (now requires a POST request)

@@ -4,13 +4,13 @@
  * Group membership
  * @link https://github.com/cuzy-app/group-membership
  * @license https://github.com/cuzy-app/group-membership/blob/master/docs/LICENCE.md
- * @author [Marc FARRE](https://marc.fun) for [CUZY.app]([REDACTED:CUZY_SEO_SITE])
+ * @author [Marc FARRE](https://marc.fun) for [CUZY.app](https://www.cuzy.app)
  */
 
 namespace humhub\modules\groupMembership\tests\codeception\unit;
 
 use humhub\modules\groupMembership\Events;
-use humhub\modules\ui\menu\MenuLink;
+use humhub\widgets\menu\MenuLink;
 use humhub\modules\user\widgets\AccountMenu;
 use yii\base\Event;
 
