@@ -1,7 +1,7 @@
 Changelog
 =========
 
-2.0.0 (Unreleased)
+1.5.0 (Unreleased)
 ------------------
 - Chg: Requires HumHub 1.20
 - Enh: "My groups" has the page header of the HumHub 1.20 account section; the groups are HumHub 1.20 entity cards (requires humhub/humhub#8833) with their member count, in two lists ("Groups of which I am a member", "Others groups I can join") loaded from the new endpoint `api/v2/group-membership/group`
